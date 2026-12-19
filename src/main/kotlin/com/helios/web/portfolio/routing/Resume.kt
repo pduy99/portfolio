@@ -46,10 +46,21 @@ fun Route.resume() {
     }
 }
 
+/**
+ * The résumé PDF to serve. The Docker image compiles cv/DuyPham_CV.tex at build time and
+ * points `resume.file` at the result, so the CV ships and rolls back with the image. Without
+ * that setting (local runs, tests), the PDF is read from the storage directory as before.
+ */
+internal fun ApplicationCall.resumeFile(): File {
+    val config = application.environment.config
+    config.propertyOrNull("resume.file")?.getString()?.takeIf { it.isNotBlank() }?.let { return File(it) }
+    val cvDirectory = config.property("storage.cv.directory").getString()
+    return File(cvDirectory, "DuyPham_CV.pdf")
+}
+
 /** Serves the résumé PDF inline, running [record] only for the request that opens it. */
 private suspend fun ApplicationCall.respondResume(record: suspend () -> Unit) {
-    val cvDirectory = application.environment.config.property("storage.cv.directory").getString()
-    val cvFile = File(cvDirectory, "DuyPham_CV.pdf")
+    val cvFile = resumeFile()
 
     if (!cvFile.exists()) {
         throw IllegalStateException("Resume file not found at ${cvFile.absolutePath}")

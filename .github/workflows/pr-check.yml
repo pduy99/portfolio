@@ -26,5 +26,15 @@ jobs:
       - name: Test monitor Worker
         run: node --test monitor/test/*.test.js
 
+      - name: Build CV preview
+        run: docker build --target cv-pdf --output type=local,dest=cv-preview .
+
+      - name: Upload CV preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: DuyPham_CV
+          path: cv-preview/DuyPham_CV.pdf
+          if-no-files-found: error
+
       - name: Docker Build Check
         run: docker build .

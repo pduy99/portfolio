@@ -1,0 +1,205 @@
+%-------------------------
+% Resume in Latex
+% Author : DUY PHAM
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\bullet$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\role}[1]{\begin{center}\textsc{#1}\end{center}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape PHAM HOANG PHUOC DUY}
+    \role{Senior Android Engineer}
+\end{center}
+
+\begin{center}
+    \small +84 889838522 $|$
+    \href{https://phpduy.info}{\underline{phpduy.info}} $|$
+    \href{https://github.com/pduy99}{\underline{https://github.com/pduy99}} $|$
+    \href{mailto:phuocduypham2502@gmail.com}{\underline{phuocduypham2502@gmail.com}}
+\end{center}
+
+\section{Summary}
+\hspace{0.15in} Senior Android engineer specializing in cross-platform SDK development and performance optimization for resource-constrained devices. Expert in Kotlin Multiplatform, Jetpack Compose, and Clean Architecture with proven track record of building scalable solutions used by millions.
+
+%-----------Skill and Interests-----------
+\section{Technical Skills}
+ \resumeSubHeadingListStart
+    \resumeSubItem{
+     \textbf{Languages \& Core:} Kotlin, Java, Kotlin Multiplatform, Coroutines, Node.js. \\
+     \textbf{Android:} Jetpack Compose, Android Framework, Coroutines, MVI/MVVM, Hilt, Room, Retrofit, Ktor. \\
+     \textbf{Specialized:} WearOS, Android Automotive, Protobuf, JNI, UI Testing (Espresso). \\
+     \textbf{Tools \& CI/CD:} GitHub Actions, CircleCI, Docker, Maven Central Publishing. \\
+    }
+ \resumeSubHeadingListEnd
+
+%-----------Experience-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {What3words}{Oct. 2023 -- Present}
+      {Senior Android Developer}{Ho Chi Minh City}
+      \resumeItemListStart
+        \resumeItem{\textbf{Technologies:} Kotlin, Android SDK, Kotlin Multiplatform, Coroutines, Jetpack Compose, Android for Cars App Library, Dagger Hilt, Clean Architecture, UI Testing, GitHub Actions.}
+        \resumeItem{Led the migration of the \href{https://play.google.com/store/apps/details?id=com.what3words.android}{\underline{what3words Android App}} (\textbf{10M+ downloads}) to MVI and Jetpack Compose. Integrated a custom Map Component to handle hundreds of markers, cutting \textbf{20,000 lines of legacy code} and boosting UI performance by \textbf{82\%} (Macrobenchmarked)}
+        \resumeItem{Introduced Kotlin Multiplatform (KMP) by architecting shared internal libraries. Led a \textbf{3-person team} from zero to production, unifying business logic and speeding up feature delivery for both Android and iOS.}
+        \resumeItem{Built the AI Voice and AI Chat features for the Pro 5.0 release, directly contributing to a \textbf{six-figure ARR} from Pro subscriptions.}
+        \resumeItem{Built production Android Automotive apps deployed to major automotive suppliers including Pleos, Visteon, and Harman using Jetpack Compose and Cars App Library.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Freelancer}{Mar. 2025 -- Dec. 2025}
+      {WearOS Engineer}{France, Remote}
+      \resumeItemListStart
+        \resumeItem{\textbf{Technologies:} WearOS, Jetpack Compose, Ktor, MVVM, Hilt}
+        \resumeItem{Designed and independently developed a WearOS application for dental clinics to streamline daily operations for dentists and assistants.}
+        \resumeItem{Owned complete product lifecycle from requirements gathering and architecture design through development, testing, and deployment.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Fossil Vietnam}{May 2021 - Sep. 2023}
+      {SDK Developer}{Ho Chi Minh City}
+      \resumeItemListStart
+        \resumeItem{\textbf{Technologies:} Android Framework, Java, Kotlin Multiplatform, Protobuf, JNI, Bluetooth Low Energy.}
+        \resumeItem{Built a next-generation Wearables Framework from scratch (inspired by Android WearOS) for Fossil's smartwatch product line.}
+        \resumeItem{Architected and owned core framework modules including SensorManager, HealthServiceManager, and LocationManager, serving as foundation for all smartwatch applications.}
+        \resumeItem{Worked closely with the firmware team and achieved breakthrough performance optimization, enabling the framework to run on devices with only \textbf{5MB RAM} while supporting \textbf{12 concurrent applications} through aggressive memory management and execution efficiency improvements.}
+        \resumeItem{Developed cross-platform SDK using Kotlin Multiplatform enabling Android and iOS developers to interact with Fossil smartwatches via Bluetooth, eliminating need for duplicate platform-specific codebases.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Science, VNU-HCMC}{2017 - 2021}
+      {Bachelor of Software Engineering} {}
+      \resumeItemListStart
+        \resumeItem{Founder of the University of Science Astronomy Club (USAC)}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------Personal Projects-----------
+\section{Personal Projects}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {ShotClock — Screenshot Auto Cleanup App}{2026}
+      {Personal project}{\href{https://play.google.com/store/apps/details?id=com.helios.shotclock}{\underline{Play Store}}}
+      \resumeItemListStart
+        \resumeItem{Architected and shipped a privacy-first utility app that leverages Android Foreground Services and ContentObserver for real-time screenshot detection.}
+        \resumeItem{Implemented comprehensive automated testing (Compose UI Tests, Espresso) and established a CI/CD pipeline (GitHub Actions) for automated Play Store release management.}
+        \resumeItem{Owned the full product lifecycle: from UI/UX design and architecture to Google Play policy compliance and post-launch iteration.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {SunVerta Translation App}{2025}
+      {Pet project}{\href{https://github.com/pduy99/HeliosTranslator}{\underline{github.com/pduy99/HeliosTranslator}}}
+      \resumeItemListStart
+        \resumeItem{Comprehensive translation application built with Kotlin Multiplatform (KMP) demonstrating cross-platform architecture and modern Android development practices.}
+        \resumeItem{Implemented multiple translation modes: text translation, real-time camera OCR translation, and bidirectional conversation translation.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}
