@@ -33,7 +33,7 @@ A versatile Ktor web server that hosts a comprehensive personal portfolio, a dow
 
 2.  **Configuration**:
     -   Update `portfolio-config.json` in the root directory (or configured storage path) to customize your profile and content.
-    -   Place your Resume PDF in the configured storage directory (default: `storage/cv/DuyPham_CV.pdf`).
+    -   For local runs, place your Resume PDF in the configured storage directory (default: `storage/cv/DuyPham_CV.pdf`). The Docker image builds it from `cv/` instead; see Résumé below.
 
 3.  **Payment Images**:
     -   Navigate to `src/main/resources/static/images/payment/`
@@ -103,6 +103,14 @@ The portfolio content is driven by `portfolio-config.json`. You can modify this 
 -   About Section
 -   Work Experience
 -   Projects
+
+## Résumé
+
+The CV source is `cv/DuyPham_CV.tex` (LaTeX, compiled with pdfLaTeX). It is the master copy; Overleaf is no longer kept in sync.
+
+- **Edit:** change the `.tex` file in a pull request. PR Check compiles it and attaches the PDF as the `DuyPham_CV` artifact, so you can read the result before merging. A LaTeX error fails the check.
+- **Publish:** merging to `main` builds the Docker image, which compiles the CV and ships the PDF at `/app/resume/DuyPham_CV.pdf` (`RESUME_FILE`). `/resume` serves it once the Pi runs the new image.
+- **Local:** `cd cv && latexmk -pdf DuyPham_CV.tex`, then copy the PDF to `storage/cv/DuyPham_CV.pdf` for `./gradlew run`.
 
 ## Deployment
 The server is hosted on my [Raspberry Pi 5](https://www.raspberrypi.com/products/raspberry-pi-5/) and deployed at https://phpduy.dev, thanks to [Cloudflare Tunnel](https://www.cloudflare.com/en-gb/products/tunnel/).

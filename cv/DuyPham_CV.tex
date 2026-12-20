@@ -1,0 +1,189 @@
+%-------------------------
+% Resume in Latex
+% Author : DUY PHAM
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
+      \large\textbf{#1} & \large #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}
+      \large#1 & \large #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\bullet$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=12pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\newcommand{\role}[1]{\begin{center}\textsc{#1}\end{center}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape PHAM HOANG PHUOC DUY}
+    \role{Senior Android Engineer}
+    \vspace{-12pt}
+    \small +84 889838522 $|$
+    \href{https://phpduy.dev}{\underline{phpduy.dev}} $|$
+    \href{https://github.com/pduy99}{\underline{github.com/pduy99}} $|$
+    \href{mailto:phuocduypham2502@gmail.com}{\underline{phuocduypham2502@gmail.com}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{Senior Android engineer with five years in Kotlin across a 10M+ download consumer app, smartwatch frameworks, cross-platform SDKs and Android Automotive OS apps. Focused on architecture for multi-module and multiplatform codebases and the testing that keeps them maintainable as they grow.}}
+ \end{itemize}
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages:} Kotlin, Java. \\
+     \textbf{Android:} Jetpack Compose, Kotlin Multiplatform, Coroutines, MVI/MVVM, Hilt, Room, Ktor. \\
+     \textbf{AI Engineering:} Claude Code, multi-agent workflows, LLM-as-judge, MCP. \\
+     \textbf{Specialized:} Android Automotive OS, WearOS, Bluetooth Low Energy, Protobuf, JNI. \\
+     \textbf{Testing \& CI/CD:} Espresso, Compose UI testing, Macrobenchmark, GitHub Actions (self-hosted runners), CircleCI, Docker, Maven Central publishing.
+    }}
+ \end{itemize}
+
+%-----------EXPERIENCE-----------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {what3words}{Oct. 2023 -- Present}
+      {Senior Android Developer}{Ho Chi Minh City}
+      \resumeItemListStart
+        \resumeItem{Led the migration of the \href{https://play.google.com/store/apps/details?id=com.what3words.android}{\underline{what3words Android app}} (\textbf{10M+ downloads}) to MVI and Jetpack Compose. Integrated a custom map component to handle hundreds of markers, cutting 20,000 lines of legacy code. On the map screen, P99 frame overrun fell by \textbf{82\%} (178 ms to 31 ms) and memory use by 30 MB (Macrobenchmark).}
+        \resumeItem{Introduced Kotlin Multiplatform by architecting internal KMP libraries. Led a \textbf{3-person team} from zero to production, unifying business logic and speeding up feature delivery for Android and iOS.}
+        \resumeItem{Developed production Android Automotive OS apps for major car brands (Mitsubishi, Hyundai, Honda, VinFast).}
+        \resumeItem{Built a \textbf{multi-agent AI testing pipeline} that tests the phone and Android Automotive OS apps every night, with an LLM judge confirming each bug before it is filed, so a bug report is ready each morning.}
+        \resumeItem{Drove the Android team's adoption of \textbf{AI-assisted development}: wrote the agent guidance for the phone and Android Automotive OS codebases, Claude Code skills for error-prone workflows (releases, Gradle modules, per-customer flavours, analytics) and reviewer agents checking changes against their Linear ticket, Figma design and Mixpanel tracking plan.}
+        \resumeItem{Built the AI Voice and AI Chat features for what3words Pro, contributing directly to \textbf{seven-figure ARR in GBP}.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Freelance WearOS Engineer (Part-time, Client under NDA)}{Mar. 2025 -- Dec. 2025}
+      {Independent Contractor}{France, Remote}
+      \resumeItemListStart
+        \resumeItem{Sole engineer on a WearOS app for dental clinics (Compose, Ktor, Hilt), owning it from architecture to deployment.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Fossil Vietnam}{May 2021 -- Sep. 2023}
+      {SDK Developer}{Ho Chi Minh City}
+      \resumeItemListStart
+        \resumeItem{Built a next-generation wearables framework from scratch, modelled on WearOS, for Fossil's smartwatch line, owning the core modules (SensorManager, HealthServiceManager, LocationManager) every watch app builds on, and working with the firmware team to fit it into \textbf{low-memory hardware}.}
+        \resumeItem{Built a Kotlin Multiplatform SDK that lets Android and iOS apps talk to Fossil watches over Bluetooth Low Energy.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{University of Science, VNU-HCMC}, \textit{Bachelor of Software Engineering}}{2017 -- 2021}
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Personal Projects}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {ShotClock: Screenshot Auto Cleanup App}{2026}
+      {Android Application}{\href{https://play.google.com/store/apps/details?id=com.helios.shotclock}{\underline{Play Store}}}
+      \resumeItemListStart
+        \resumeItem{Architected a privacy-first utility built on Android foreground services and ContentObserver; implemented automated testing (Compose, Espresso) and a GitHub Actions CI/CD pipeline for Play Store release.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}
